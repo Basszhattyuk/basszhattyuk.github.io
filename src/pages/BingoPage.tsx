@@ -2,8 +2,11 @@ import { useState } from 'react';
 import {
   Alert,
   Box,
+  Button,
   ButtonBase,
+  Chip,
   Dialog,
+  DialogActions,
   DialogContent,
   DialogTitle,
   List,
@@ -15,6 +18,7 @@ import {
   useTheme,
 } from '@mui/material';
 import BackButton from '../components/BackButton';
+import { isAdminMode, leaveAdminMode } from '../bingo/admin';
 import {
   createCard,
   getMarked,
@@ -58,6 +62,8 @@ export default function BingoPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
+  const [isAdmin, setIsAdmin] = useState(isAdminMode);
+  const [reveal, setReveal] = useState(false);
   // every tap bumps the id, so tapping the same name again shows the toast again
   const [feedback, setFeedback] = useState<{ id: number; severity: 'success' | 'error'; text: string } | null>(null);
 
@@ -66,9 +72,26 @@ export default function BingoPage() {
   const hasWon = winningLines.length > 0;
   const selectedQuestion = selected === null ? null : card.cells[selected];
   const wrongNames = selected === null ? [] : card.wrong[selected];
+  const correctNames = selectedQuestion === null ? undefined : correctAnswers.get(selectedQuestion);
+  const hasAnswerList = correctNames !== undefined && correctNames.length > 0;
+  const showCorrect = isAdmin && reveal && hasAnswerList;
+  // while revealing, the correct members come first so they are visible without scrolling
+  const listedMembers = showCorrect
+    ? [
+        ...members.filter((m) => correctNames.includes(m.name)),
+        ...members.filter((m) => !correctNames.includes(m.name)),
+      ]
+    : members;
 
   const openSquare = (index: number) => {
+    setReveal(false);
     setSelected(index);
+  };
+
+  const exitAdmin = () => {
+    leaveAdminMode();
+    setIsAdmin(false);
+    setReveal(false);
   };
 
   const closeDialog = () => setSelected(null);
@@ -105,6 +128,15 @@ export default function BingoPage() {
       <Typography align="center" sx={{ mb: 2 }}>
         Válaszolj a kérdésekre: koppints egy mezőre, és válassz egy hattyút. Egy teljes sor, oszlop vagy átló nyer!
       </Typography>
+
+      {isAdmin && (
+        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 1, mb: 2 }}>
+          <Chip label="Admin mód" color="warning" size="small" />
+          <Button size="small" onClick={exitAdmin}>
+            Kilépés
+          </Button>
+        </Box>
+      )}
 
       {hasWon && (
         <Alert severity="success" sx={{ mb: 2 }}>
@@ -160,20 +192,40 @@ export default function BingoPage() {
         <DialogTitle>{selectedQuestion}</DialogTitle>
         <DialogContent>
           <List>
-            {members.map((member) => {
+            {listedMembers.map((member) => {
               const isWrong = wrongNames.includes(member.name);
+              const isCorrect = showCorrect && correctNames.includes(member.name);
               return (
                 <ListItemButton
                   key={member.name}
                   onClick={() => answer(member)}
-                  sx={isWrong ? { backgroundColor: '#fdecea', color: '#b71c1c' } : undefined}
+                  sx={
+                    isCorrect
+                      ? { backgroundColor: '#e8f5e9', color: '#1b5e20' }
+                      : isWrong
+                        ? { backgroundColor: '#fdecea', color: '#b71c1c' }
+                        : undefined
+                  }
                 >
-                  <ListItemText primary={member.name} secondary={isWrong ? 'Nem jó válasz' : undefined} />
+                  <ListItemText
+                    primary={member.name}
+                    secondary={isCorrect ? 'Helyes válasz' : isWrong ? 'Nem jó válasz' : undefined}
+                  />
                 </ListItemButton>
               );
             })}
           </List>
         </DialogContent>
+        {isAdmin && (
+          <DialogActions sx={{ justifyContent: 'space-between', px: 3 }}>
+            <Typography variant="caption">
+              {reveal && !hasAnswerList ? 'Nincs megadott lista: bárki jó.' : 'Admin'}
+            </Typography>
+            <Button onClick={() => setReveal((value) => !value)}>
+              {reveal ? 'Elrejt' : 'Mutasd a helyes választ'}
+            </Button>
+          </DialogActions>
+        )}
       </Dialog>
 
       <Snackbar
