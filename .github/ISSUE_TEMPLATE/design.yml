@@ -1,0 +1,37 @@
+name: Design
+description: A visual or UX change, such as a new layout, colors or a mobile fix
+title: '[Design]: '
+labels: ['design']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What should look or behave differently, and on which page?
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: Sketch, screenshot or link to an example. Drag images here.
+  - type: dropdown
+    id: screens
+    attributes:
+      label: Screen sizes
+      multiple: true
+      options:
+        - Mobile
+        - Tablet
+        - Desktop
+    validations:
+      required: true
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true

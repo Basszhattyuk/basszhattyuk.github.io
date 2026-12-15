@@ -1,0 +1,22 @@
+name: Docs
+description: Something in the documentation is missing, wrong or unclear
+title: '[Docs]: '
+labels: ['documentation']
+body:
+  - type: input
+    id: location
+    attributes:
+      label: File or section
+      placeholder: docs/dev-guide/development.md, CI and deployment
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What is missing or wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested change

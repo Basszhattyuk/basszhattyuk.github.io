@@ -1,0 +1,38 @@
+name: Feature
+description: Propose a new page, feature or improvement
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What should be added or changed?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation
+      description: Why is it needed? Who benefits?
+    validations:
+      required: true
+  - type: textarea
+    id: gaps
+    attributes:
+      label: Current state / gaps
+      description: What is missing or limiting today? Mention the relevant pages or components.
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Designs, links, open questions, dependencies on other issues.
