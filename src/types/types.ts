@@ -34,5 +34,7 @@ export interface BingoQuestion {
 }
 
 export interface BingoData {
+  /** false: picks are not checked or shown as right or wrong. true: players see their results and the correct answers. */
+  revealAnswers?: boolean;
   questions: BingoQuestion[];
 }

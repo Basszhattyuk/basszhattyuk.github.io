@@ -3,14 +3,12 @@ export const CELL_COUNT = SIZE * SIZE;
 export const REQUIRED_QUESTIONS = CELL_COUNT;
 
 /**
- * A card: the question of every square, the name of the member the player chose for it
- * (null while the square is not answered) and the names already tried and rejected.
- * A square is marked once it has an answer.
+ * A card: the question of every square and the name of the member the player chose for it
+ * (null while the square is not answered). A square is marked once it has an answer.
  */
 export interface BingoCard {
   cells: string[];
   answers: (string | null)[];
-  wrong: string[][];
 }
 
 /** Every row, column and the two diagonals as lists of square indexes. */
@@ -42,7 +40,7 @@ export function createCard(questions: readonly string[], random: () => number = 
     throw new Error(`Bingo needs at least ${REQUIRED_QUESTIONS} different questions, got ${unique.length}`);
   }
   const cells = shuffle(unique, random).slice(0, REQUIRED_QUESTIONS);
-  return { cells, answers: cells.map(() => null), wrong: cells.map(() => []) };
+  return { cells, answers: cells.map(() => null) };
 }
 
 /**
@@ -58,6 +56,14 @@ export function getMarked(card: BingoCard): boolean[] {
   return card.answers.map((answer) => answer !== null);
 }
 
+/** Which squares are answered correctly. `correctAnswers` maps a question to its list of correct names. */
+export function getCorrectMarks(
+  card: BingoCard,
+  correctAnswers: (question: string) => readonly string[] | undefined,
+): boolean[] {
+  return card.answers.map((answer, i) => answer !== null && isCorrectAnswer(correctAnswers(card.cells[i]), answer));
+}
+
 /** Returns the lines in which every square is marked. */
 export function getWinningLines(marked: readonly boolean[]): number[][] {
   return LINES.filter((line) => line.every((index) => marked[index]));
@@ -66,23 +72,13 @@ export function getWinningLines(marked: readonly boolean[]): number[][] {
 /** Checks that data read from storage has the shape of a card. */
 export function isBingoCard(value: unknown): value is BingoCard {
   if (typeof value !== 'object' || value === null) return false;
-  const { cells, answers, wrong } = value as Partial<BingoCard>;
+  const { cells, answers } = value as Partial<BingoCard>;
   return (
     Array.isArray(cells) &&
     Array.isArray(answers) &&
-    Array.isArray(wrong) &&
     cells.length === CELL_COUNT &&
     answers.length === CELL_COUNT &&
-    wrong.length === CELL_COUNT &&
-    wrong.every((names) => Array.isArray(names) && names.every((name) => typeof name === 'string')) &&
     cells.every((cell) => typeof cell === 'string') &&
     answers.every((answer) => answer === null || typeof answer === 'string')
   );
-}
-
-/** Reads a stored card. Cards saved before wrong tries were kept get empty lists. Returns null if invalid. */
-export function parseCard(value: unknown): BingoCard | null {
-  if (typeof value !== 'object' || value === null) return null;
-  const candidate = 'wrong' in value ? value : { ...value, wrong: Array.from({ length: CELL_COUNT }, () => []) };
-  return isBingoCard(candidate) ? candidate : null;
 }

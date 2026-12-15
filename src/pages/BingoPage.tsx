@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   ButtonBase,
-  Chip,
   Dialog,
   DialogActions,
   DialogContent,
@@ -12,19 +11,17 @@ import {
   List,
   ListItemButton,
   ListItemText,
-  Snackbar,
   Typography,
   useMediaQuery,
   useTheme,
 } from '@mui/material';
 import BackButton from '../components/BackButton';
-import { isAdminMode, leaveAdminMode } from '../bingo/admin';
 import {
   createCard,
+  getCorrectMarks,
   getMarked,
   getWinningLines,
-  isCorrectAnswer,
-  parseCard,
+  isBingoCard,
   SIZE,
   type BingoCard,
 } from '../bingo/bingo';
@@ -33,7 +30,7 @@ import memberData from '../assets/data/members.json';
 import type { BingoData, Member, MemberData } from '../types/types';
 
 const STORAGE_KEY = 'bingo-card-v5';
-const questions = (bingoData as BingoData).questions;
+const { questions, revealAnswers } = bingoData as BingoData;
 const questionTexts = questions.map((question) => question.text);
 const correctAnswers = new Map(questions.map((question) => [question.text, question.answers]));
 const members = [...(memberData as MemberData).members].sort((a, b) => a.name.localeCompare(b.name, 'hu'));
@@ -41,8 +38,7 @@ const members = [...(memberData as MemberData).members].sort((a, b) => a.name.lo
 function loadCard(): BingoCard {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    const card = parseCard(stored);
-    if (card) return card;
+    if (isBingoCard(stored)) return stored;
   } catch {
     // unreadable or blocked storage: fall through and make a new card
   }
@@ -62,61 +58,44 @@ export default function BingoPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
-  const [isAdmin, setIsAdmin] = useState(isAdminMode);
-  const [reveal, setReveal] = useState(false);
-  // every tap bumps the id, so tapping the same name again shows the toast again
-  const [feedback, setFeedback] = useState<{ id: number; severity: 'success' | 'error'; text: string } | null>(null);
 
-  const winningLines = getWinningLines(getMarked(card));
+  // Until the answers are revealed, a pick is never checked or shown as right or wrong.
+  const revealed = revealAnswers === true;
+
+  const answeredMarks = getMarked(card);
+  // after the reveal only correct answers count
+  const correctMarks = getCorrectMarks(card, (question) => correctAnswers.get(question));
+  const winningLines = getWinningLines(revealed ? correctMarks : answeredMarks);
   const winningCells = new Set(winningLines.flat());
-  const hasWon = winningLines.length > 0;
+  const hasLine = winningLines.length > 0;
+
   const selectedQuestion = selected === null ? null : card.cells[selected];
-  const wrongNames = selected === null ? [] : card.wrong[selected];
+  const selectedAnswer = selected === null ? null : card.answers[selected];
   const correctNames = selectedQuestion === null ? undefined : correctAnswers.get(selectedQuestion);
   const hasAnswerList = correctNames !== undefined && correctNames.length > 0;
-  const showCorrect = isAdmin && reveal && hasAnswerList;
-  // while revealing, the correct members come first so they are visible without scrolling
-  const listedMembers = showCorrect
-    ? [
-        ...members.filter((m) => correctNames.includes(m.name)),
-        ...members.filter((m) => !correctNames.includes(m.name)),
-      ]
-    : members;
-
-  const openSquare = (index: number) => {
-    setReveal(false);
-    setSelected(index);
-  };
-
-  const exitAdmin = () => {
-    leaveAdminMode();
-    setIsAdmin(false);
-    setReveal(false);
-  };
 
   const closeDialog = () => setSelected(null);
 
-  const showFeedback = (severity: 'success' | 'error', text: string) =>
-    setFeedback((previous) => ({ id: (previous?.id ?? 0) + 1, severity, text }));
-
   const answer = (member: Member) => {
     if (selected === null) return;
-    if (!isCorrectAnswer(correctAnswers.get(card.cells[selected]), member.name)) {
-      if (!wrongNames.includes(member.name)) {
-        const wrong = card.wrong.map((names, i) => (i === selected ? [...names, member.name] : names));
-        const next = { ...card, wrong };
-        setCard(next);
-        saveCard(next);
-      }
-      showFeedback('error', `${member.name}: nem jó válasz, próbáld újra!`);
-      return;
-    }
-    showFeedback('success', `${member.name}: helyes!`);
     const answers = card.answers.map((value, i) => (i === selected ? member.name : value));
     const next = { ...card, answers };
     setCard(next);
     saveCard(next);
     closeDialog();
+  };
+
+  const squareColors = (index: number) => {
+    const answered = card.answers[index] !== null;
+    if (revealed) {
+      if (!answered) return { background: '#f5f5f5', border: '#bdbdbd', color: 'inherit' };
+      return correctMarks[index]
+        ? { background: '#2e7d32', border: '#2e7d32', color: '#fff' }
+        : { background: '#9e9e9e', border: '#757575', color: '#fff' };
+    }
+    return answered
+      ? { background: '#d40201', border: '#d40201', color: '#fff' }
+      : { background: '#f5f5f5', border: '#d40201', color: 'inherit' };
   };
 
   return (
@@ -126,21 +105,14 @@ export default function BingoPage() {
         Hattyú Bingó
       </Typography>
       <Typography align="center" sx={{ mb: 2 }}>
-        Válaszolj a kérdésekre: koppints egy mezőre, és válassz egy hattyút. Egy teljes sor, oszlop vagy átló nyer!
+        {revealed
+          ? 'Kihirdettük a helyes válaszokat! Koppints egy mezőre, és nézd meg az eredményt. Csak a helyes válaszok számítanak.'
+          : 'Válaszolj a kérdésekre: koppints egy mezőre, és válassz egy hattyút. A helyes válaszokat később hirdetjük ki. Egy teljes sor, oszlop vagy átló nyer!'}
       </Typography>
 
-      {isAdmin && (
-        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 1, mb: 2 }}>
-          <Chip label="Admin mód" color="warning" size="small" />
-          <Button size="small" onClick={exitAdmin}>
-            Kilépés
-          </Button>
-        </Box>
-      )}
-
-      {hasWon && (
-        <Alert severity="success" sx={{ mb: 2 }}>
-          BINGÓ! Nyertél, hattyú!
+      {hasLine && (
+        <Alert severity={revealed ? 'success' : 'info'} sx={{ mb: 2 }}>
+          {revealed ? 'BINGÓ! Nyertél, hattyú!' : 'Teljes sort töltöttél ki! A kihirdetéskor kiderül, hogy nyertél-e.'}
         </Alert>
       )}
 
@@ -154,22 +126,24 @@ export default function BingoPage() {
       >
         {card.cells.map((cell, index) => {
           const answer = card.answers[index];
-          const isMarked = answer !== null;
-          const isWinning = winningCells.has(index);
+          const colors = squareColors(index);
+          const isWinning = revealed && winningCells.has(index);
           return (
             <ButtonBase
               key={index}
-              onClick={() => openSquare(index)}
-              aria-label={isMarked ? `${cell} ${answer}` : cell}
+              onClick={() => setSelected(index)}
+              aria-label={answer !== null ? `${cell} ${answer}` : cell}
               sx={{
                 aspectRatio: '1',
                 p: 0.5,
                 overflow: 'hidden',
                 border: '2px solid',
-                borderColor: isWinning ? '#2e7d32' : '#d40201',
+                borderColor: colors.border,
+                outline: isWinning ? '3px solid #f9a825' : 'none',
+                outlineOffset: '-1px',
                 borderRadius: 1,
-                backgroundColor: isWinning ? '#2e7d32' : isMarked ? '#d40201' : '#f5f5f5',
-                color: isMarked ? '#fff' : 'inherit',
+                backgroundColor: colors.background,
+                color: colors.color,
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
@@ -182,7 +156,7 @@ export default function BingoPage() {
               }}
             >
               <span>{cell}</span>
-              {isMarked && <strong>{answer}</strong>}
+              {answer !== null && <strong>{answer}</strong>}
             </ButtonBase>
           );
         })}
@@ -190,57 +164,50 @@ export default function BingoPage() {
 
       <Dialog open={selected !== null} onClose={closeDialog} fullWidth maxWidth="xs">
         <DialogTitle>{selectedQuestion}</DialogTitle>
-        <DialogContent>
-          <List>
-            {listedMembers.map((member) => {
-              const isWrong = wrongNames.includes(member.name);
-              const isCorrect = showCorrect && correctNames.includes(member.name);
-              return (
+        {revealed ? (
+          <>
+            <DialogContent>
+              <Typography sx={{ mb: 2 }}>
+                {selectedAnswer === null ? (
+                  'Erre a kérdésre nem válaszoltál.'
+                ) : (
+                  <>
+                    A válaszod: <strong>{selectedAnswer}</strong>{' '}
+                    {selected !== null && correctMarks[selected] ? '✓ helyes' : '✗ nem jó'}
+                  </>
+                )}
+              </Typography>
+              <Typography variant="subtitle2">Helyes válasz:</Typography>
+              {hasAnswerList ? (
+                <List dense>
+                  {correctNames.map((name) => (
+                    <ListItemText key={name} primary={name} sx={{ pl: 1 }} />
+                  ))}
+                </List>
+              ) : (
+                <Typography>Bárki jó.</Typography>
+              )}
+            </DialogContent>
+            <DialogActions>
+              <Button onClick={closeDialog}>Bezár</Button>
+            </DialogActions>
+          </>
+        ) : (
+          <DialogContent>
+            <List>
+              {members.map((member) => (
                 <ListItemButton
                   key={member.name}
+                  selected={selectedAnswer === member.name}
                   onClick={() => answer(member)}
-                  sx={
-                    isCorrect
-                      ? { backgroundColor: '#e8f5e9', color: '#1b5e20' }
-                      : isWrong
-                        ? { backgroundColor: '#fdecea', color: '#b71c1c' }
-                        : undefined
-                  }
                 >
-                  <ListItemText
-                    primary={member.name}
-                    secondary={isCorrect ? 'Helyes válasz' : isWrong ? 'Nem jó válasz' : undefined}
-                  />
+                  <ListItemText primary={member.name} />
                 </ListItemButton>
-              );
-            })}
-          </List>
-        </DialogContent>
-        {isAdmin && (
-          <DialogActions sx={{ justifyContent: 'space-between', px: 3 }}>
-            <Typography variant="caption">
-              {reveal && !hasAnswerList ? 'Nincs megadott lista: bárki jó.' : 'Admin'}
-            </Typography>
-            <Button onClick={() => setReveal((value) => !value)}>
-              {reveal ? 'Elrejt' : 'Mutasd a helyes választ'}
-            </Button>
-          </DialogActions>
+              ))}
+            </List>
+          </DialogContent>
         )}
       </Dialog>
-
-      <Snackbar
-        key={feedback?.id}
-        open={feedback !== null}
-        autoHideDuration={2000}
-        onClose={(_event, reason) => {
-          if (reason !== 'clickaway') setFeedback(null);
-        }}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      >
-        <Alert severity={feedback?.severity ?? 'success'} variant="filled" sx={{ width: '100%' }}>
-          {feedback?.text}
-        </Alert>
-      </Snackbar>
     </Box>
   );
 }
