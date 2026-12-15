@@ -115,7 +115,7 @@ export default function BingoPage() {
       <Box sx={{ p: isMobile ? 1 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
         <BackButton />
         <Typography variant="h4" align="center" gutterBottom>
-          Hattyú Bingó
+          BasszBingo
         </Typography>
         <BingoAdminPanel questions={questions} revealed={revealed} onChanged={refresh} onExit={exitAdmin} />
       </Box>
@@ -126,7 +126,7 @@ export default function BingoPage() {
     <Box sx={{ p: isMobile ? 1 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
       <BackButton />
       <Typography variant="h4" align="center" gutterBottom>
-        Hattyú Bingó
+        BasszBingo
       </Typography>
       <Typography align="center" sx={{ mb: 2 }}>
         {revealed

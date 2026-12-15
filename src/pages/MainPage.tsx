@@ -11,7 +11,7 @@ export default function MainPage() {
     <Box sx={{ p: isMobile ? 2 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
       <Stack spacing={3}>
         <BasszButton variant="contained" onClick={() => navigate('/bingo')}>
-          Hattyú Bingó
+          BasszBingo
         </BasszButton>
         <BasszButton variant="contained" onClick={() => navigate('/register')}>
           Hattyú akarok lenni!
