@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# BasszHattyúk
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Website of the BasszHattyúk team: roadmap, rules, contacts, registration and more.
+Live site: <https://basszhattyuk.github.io/>
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript, Vite 7, MUI 7 and React Router 7 (maps with Leaflet).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting started
 
-## React Compiler
+Requirements: Node.js `^20.19.0` or `>=22.12.0` (CI uses Node 22) and npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci          # install dependencies from package-lock.json
+npm run dev     # dev server with hot reload (reachable on the local network)
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+| Command           | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| `npm run dev`     | Start the Vite dev server                             |
+| `npm run lint`    | ESLint (includes the Prettier rules)                  |
+| `npm run build`   | Type check (`tsc -b`) and production build to `dist/` |
+| `npm run preview` | Serve the production build locally                    |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Before opening a pull request run `npm run lint` and `npm run build`; CI runs the same checks.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Deployment
+
+Merging into `main` deploys the site to GitHub Pages automatically, after the checks pass.
+There is nothing to deploy by hand. Details: [docs/dev-guide/development.md](docs/dev-guide/development.md#ci-and-deployment).
+
+## Documentation
+
+See [docs/README.md](docs/README.md): features, data model, development and frontend guides, design palette and architecture decisions. Context for Claude Code is in [CLAUDE.md](CLAUDE.md).
+
+## Contributing
+
+1. Open an issue with the bug or feature template.
+2. Branch from `dev`, make the change, open a pull request (the template guides you).
+3. After review the change is merged into `dev`; `dev` is merged into `main` to release.
