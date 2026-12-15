@@ -11,6 +11,7 @@ import CityTourPage from './pages/CityTourPage';
 import RulesPage from './pages/RulesPage';
 import RigmusokPage from './pages/RigmusokPage';
 import BingoPage from './pages/BingoPage';
+import BingoPreviewPage from './pages/BingoPreviewPage';
 
 import './assets/index.css';
 import RegistrationPage from './pages/RegisterPage';
@@ -27,6 +28,7 @@ function App() {
         <Route path="/elerhetosegek" element={<ContactPage />} />
         <Route path="/rigmusok" element={<RigmusokPage />} />
         <Route path="/bingo" element={<BingoPage />} />
+        <Route path="/bingo-preview" element={<BingoPreviewPage />} />
         <Route path="/register" element={<RegistrationPage />} />
         {/*
         <Route path="/adatok" element={<RegistrationPage />} />
