@@ -19,7 +19,7 @@ import bingoData from '../assets/data/bingo.json';
 import memberData from '../assets/data/members.json';
 import type { BingoData, Member, MemberData } from '../types/types';
 
-const STORAGE_KEY = 'bingo-card-v4';
+const STORAGE_KEY = 'bingo-card-v5';
 const questions = (bingoData as BingoData).questions;
 const members = [...(memberData as MemberData).members].sort((a, b) => a.name.localeCompare(b.name, 'hu'));
 
