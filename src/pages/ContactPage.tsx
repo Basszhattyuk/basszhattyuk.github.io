@@ -15,7 +15,7 @@ import InstagramIcon from '@mui/icons-material/Instagram';
 import FacebookIcon from '@mui/icons-material/Facebook';
 
 import type { ContactInfo } from '../types/types';
-import contactData from '../assets/contacts.json';
+import contactData from '../assets/data/contacts.json';
 import BackButton from '../components/BackButton';
 
 export default function ContactPage() {

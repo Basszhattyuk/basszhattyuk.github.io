@@ -27,7 +27,7 @@ CLAUDE.md           context for Claude Code
 ```
 
 Page content that changes often (contacts, locations, prices, sizes) lives in
-`src/assets/*.json`, typed by `src/types/types.ts`. Prefer editing the JSON over editing the component.
+`src/assets/data/`, typed by `src/types/types.ts`. Prefer editing the JSON over editing the component.
 
 ## Conventions
 

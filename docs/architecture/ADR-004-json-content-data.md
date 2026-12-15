@@ -9,7 +9,7 @@ should not need to touch component code.
 
 ## Decision
 
-Keep this content in `src/assets/*.json`, imported by the pages and typed in `src/types/types.ts`.
+Keep this content in `src/assets/data/`, imported by the pages and typed in `src/types/types.ts`.
 See [data-model.md](../data-model.md).
 
 ## Consequences

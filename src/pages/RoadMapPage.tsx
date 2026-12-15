@@ -5,7 +5,7 @@ import L from 'leaflet';
 import BackButton from '../components/BackButton';
 import BasszButton from '../components/BasszButton';
 
-import locations from '../assets/locations.json';
+import locations from '../assets/data/locations.json';
 import 'leaflet/dist/leaflet.css';
 
 const markerIcon = new L.Icon({

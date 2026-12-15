@@ -24,7 +24,7 @@ Use `useNavigate()` for in app navigation and a plain `href` with `target="_blan
 
 ## Assets and data
 
-Images and JSON files live in `src/assets` and are imported as modules (Vite hashes the file names).
+Images live in `src/assets` and the JSON content in `src/assets/data`; both are imported as modules (Vite hashes the file names).
 Files in `public/` are served as is and must be referenced by absolute path (`/icons/...`).
 
 ## TypeScript rules that bite

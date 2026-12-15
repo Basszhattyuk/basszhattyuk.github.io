@@ -8,7 +8,7 @@
    ```
 4. **Menu.** Add a `BasszButton` to `MainPage.tsx` if the page should be reachable from the menu.
    Keep unfinished pages disabled (`disabled={true}`, route commented out).
-5. **Content.** Put changing content in `src/assets/<name>.json` and its interface in `src/types/types.ts`.
+5. **Content.** Put changing content in `src/assets/data/<name>.json` and its interface in `src/types/types.ts`.
    Update [data-model.md](../data-model.md).
 6. **Check.** `npm run lint` and `npm run build`, then look at the page on desktop and phone width.
 7. **Docs.** Update [features.md](../features.md) (and an ADR in `docs/architecture` if you made an architectural decision).

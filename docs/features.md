@@ -2,22 +2,22 @@
 
 Routes are defined in `src/App.tsx`. Unknown paths show the main page.
 
-| Route            | Page component | Content                                                                                       |
-| ---------------- | -------------- | --------------------------------------------------------------------------------------------- |
-| `/`              | `MainPage`     | Menu of buttons that lead to the other pages                                                  |
-| `/register`      | `RegisterPage` | Button to the external registration form (Google Forms)                                       |
-| `/roadmap`       | `RoadMapPage`  | Leaflet map with the locations from `assets/locations.json`, link to the schedule spreadsheet |
-| `/rigmusok`      | `RigmusokPage` | Rigmusok page                                                                                 |
-| `/szabalyzatok`  | `RulesPage`    | Rules (Diáknapok szabályzat)                                                                  |
-| `/elerhetosegek` | `ContactPage`  | Contact people from `assets/contacts.json`                                                    |
-| `/city-tour`     | `CityTourPage` | Registered, but its menu button is commented out in `MainPage`                                |
-| `/klan-tour`     | `KlanTourPage` | Registered, but its menu button is commented out in `MainPage`                                |
+| Route            | Page component | Content                                                                                            |
+| ---------------- | -------------- | -------------------------------------------------------------------------------------------------- |
+| `/`              | `MainPage`     | Menu of buttons that lead to the other pages                                                       |
+| `/register`      | `RegisterPage` | Button to the external registration form (Google Forms)                                            |
+| `/roadmap`       | `RoadMapPage`  | Leaflet map with the locations from `assets/data/locations.json`, link to the schedule spreadsheet |
+| `/rigmusok`      | `RigmusokPage` | Rigmusok page                                                                                      |
+| `/szabalyzatok`  | `RulesPage`    | Rules (Diáknapok szabályzat)                                                                       |
+| `/elerhetosegek` | `ContactPage`  | Contact people from `assets/data/contacts.json`                                                    |
+| `/city-tour`     | `CityTourPage` | Registered, but its menu button is commented out in `MainPage`                                     |
+| `/klan-tour`     | `KlanTourPage` | Registered, but its menu button is commented out in `MainPage`                                     |
 
 ## Disabled or unfinished
 
 - `/adatok` (`RegistrationPage`) and `/polok-hoodie` (`PolokHoodiePage`) are commented out in the
-  routes. Their menu buttons are shown disabled. `PolokHoodiePage` uses `assets/sizes.json` and
-  `assets/prices.json`.
+  routes. Their menu buttons are shown disabled. `PolokHoodiePage` uses `assets/data/merch/sizes.json` and
+  `assets/data/merch/prices.json`.
 
 ## Shared layout
 

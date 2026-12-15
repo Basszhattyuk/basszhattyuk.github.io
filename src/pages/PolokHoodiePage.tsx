@@ -16,10 +16,10 @@ import {
   Stack,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import sizeData from '../assets/sizes.json';
+import sizeData from '../assets/data/merch/sizes.json';
 import type { SizeTableData, PriceTableData } from '../types/types';
 
-import priceDataJson from '../assets/prices.json';
+import priceDataJson from '../assets/data/merch/prices.json';
 import BackButton from '../components/BackButton';
 import BasszButton from '../components/BasszButton';
 

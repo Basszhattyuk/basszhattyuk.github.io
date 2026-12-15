@@ -15,8 +15,8 @@ import {
 } from '@mui/material';
 import BackButton from '../components/BackButton';
 import { createCard, getMarked, getWinningLines, isBingoCard, SIZE, type BingoCard } from '../bingo/bingo';
-import bingoData from '../assets/bingo.json';
-import memberData from '../assets/members.json';
+import bingoData from '../assets/data/bingo.json';
+import memberData from '../assets/data/members.json';
 import type { BingoData, Member, MemberData } from '../types/types';
 
 const STORAGE_KEY = 'bingo-card-v4';

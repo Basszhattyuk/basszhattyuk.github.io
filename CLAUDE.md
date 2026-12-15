@@ -13,7 +13,7 @@ Start with `README.md`, then `docs/README.md`.
 
 - `src/pages` one component per route, routes are registered in `src/App.tsx`
 - `src/components` shared UI, `src/types/types.ts` shared types
-- `src/assets/*.json` changing content (contacts, locations, prices, sizes), see `docs/data-model.md`
+- `src/assets/data/` changing content as JSON (contacts, locations, members, bingo, `merch/` sizes and prices), see `docs/data-model.md`
 - `public/404.html` is the GitHub Pages fallback for client side routes, do not remove it
 
 ## Conventions
