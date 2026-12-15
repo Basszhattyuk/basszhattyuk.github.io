@@ -9,6 +9,7 @@ import {
   List,
   ListItemButton,
   ListItemText,
+  Snackbar,
   Typography,
   useMediaQuery,
   useTheme,
@@ -56,7 +57,9 @@ export default function BingoPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
-  const [wrongName, setWrongName] = useState<string | null>(null);
+  const [wrongNames, setWrongNames] = useState<string[]>([]);
+  // every tap bumps the id, so tapping the same name again shows the toast again
+  const [feedback, setFeedback] = useState<{ id: number; severity: 'success' | 'error'; text: string } | null>(null);
 
   const winningLines = getWinningLines(getMarked(card));
   const winningCells = new Set(winningLines.flat());
@@ -64,18 +67,23 @@ export default function BingoPage() {
   const selectedQuestion = selected === null ? null : card.cells[selected];
 
   const openSquare = (index: number) => {
-    setWrongName(null);
+    setWrongNames([]);
     setSelected(index);
   };
 
   const closeDialog = () => setSelected(null);
 
+  const showFeedback = (severity: 'success' | 'error', text: string) =>
+    setFeedback((previous) => ({ id: (previous?.id ?? 0) + 1, severity, text }));
+
   const answer = (member: Member) => {
     if (selected === null) return;
     if (!isCorrectAnswer(correctAnswers.get(card.cells[selected]), member.name)) {
-      setWrongName(member.name);
+      setWrongNames((names) => (names.includes(member.name) ? names : [...names, member.name]));
+      showFeedback('error', `${member.name}: nem jó válasz, próbáld újra!`);
       return;
     }
+    showFeedback('success', `${member.name}: helyes!`);
     const answers = card.answers.map((value, i) => (i === selected ? member.name : value));
     const next = { ...card, answers };
     setCard(next);
@@ -146,20 +154,36 @@ export default function BingoPage() {
       <Dialog open={selected !== null} onClose={closeDialog} fullWidth maxWidth="xs">
         <DialogTitle>{selectedQuestion}</DialogTitle>
         <DialogContent>
-          {wrongName && (
-            <Alert severity="error" sx={{ mb: 1 }}>
-              {wrongName} nem jó válasz. Próbáld újra!
-            </Alert>
-          )}
           <List>
-            {members.map((member) => (
-              <ListItemButton key={member.name} onClick={() => answer(member)}>
-                <ListItemText primary={member.name} />
-              </ListItemButton>
-            ))}
+            {members.map((member) => {
+              const isWrong = wrongNames.includes(member.name);
+              return (
+                <ListItemButton
+                  key={member.name}
+                  onClick={() => answer(member)}
+                  sx={isWrong ? { backgroundColor: '#fdecea', color: '#b71c1c' } : undefined}
+                >
+                  <ListItemText primary={member.name} secondary={isWrong ? 'Nem jó válasz' : undefined} />
+                </ListItemButton>
+              );
+            })}
           </List>
         </DialogContent>
       </Dialog>
+
+      <Snackbar
+        key={feedback?.id}
+        open={feedback !== null}
+        autoHideDuration={2000}
+        onClose={(_event, reason) => {
+          if (reason !== 'clickaway') setFeedback(null);
+        }}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert severity={feedback?.severity ?? 'success'} variant="filled" sx={{ width: '100%' }}>
+          {feedback?.text}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
