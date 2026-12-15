@@ -6,7 +6,7 @@ import BingoGame from '../components/BingoGame';
 import { isAdminMode, leaveAdminMode } from '../bingo/admin';
 import { BINGO_OPENS_LABEL, formatRemaining } from '../bingo/schedule';
 import { useBingoSchedule } from '../bingo/useBingoSchedule';
-import { useRevealed } from '../bingo/useRevealed';
+import { useSwitches } from '../bingo/useSwitches';
 import bingoData from '../assets/data/bingo.json';
 import type { BingoData } from '../types/types';
 
@@ -16,8 +16,10 @@ export default function BingoPage() {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [isAdmin, setIsAdmin] = useState(isAdminMode);
-  const { revealed, refresh } = useRevealed();
-  const { open, remainingMs } = useBingoSchedule();
+  const { revealed, opened, switches, refresh } = useSwitches();
+  const { open: openByTime, remainingMs } = useBingoSchedule();
+  // the game is available after the opening time, or earlier when the admin opened it
+  const open = openByTime || opened;
 
   const exitAdmin = () => {
     leaveAdminMode();
@@ -32,7 +34,14 @@ export default function BingoPage() {
         <Typography variant="h4" align="center" gutterBottom>
           BasszBingo
         </Typography>
-        <BingoAdminPanel questions={questions} revealed={revealed} onChanged={refresh} onExit={exitAdmin} />
+        <BingoAdminPanel
+          questions={questions}
+          revealed={revealed}
+          switches={switches}
+          openByTime={openByTime}
+          onChanged={refresh}
+          onExit={exitAdmin}
+        />
       </Box>
     );
   }

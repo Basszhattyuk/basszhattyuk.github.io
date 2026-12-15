@@ -27,18 +27,26 @@ right or wrong, so playing cannot reveal anything about a member. After the reve
 (green: correct, grey: wrong), the dialog of a square only says whether the player's answer is right or wrong (the correct names are not shown), only
 correct answers count for a winning line, and picks are locked.
 
-### The reveal switch
+### The shared switches
 
-The switch is a secret GitHub gist with one file, `reveal.json`: `{ "revealed": true }` or `{ "revealed": false }`
-(gist id and owner are in `src/bingo/revealSwitch.ts`). Every player's browser reads it when the page opens, every
-30 seconds and when the tab becomes visible again. GitHub caches the file, so a change reaches the players after
-about 1 to 2 minutes, without a refresh. If the switch cannot be read, the last known value stays.
+The switches are a secret GitHub gist with one file, `reveal.json`:
+`{ "revealed": false, "opened": false }` (gist id and owner are in `src/bingo/revealSwitch.ts`).
+
+- `revealed`: the correct answers are announced (players see their results).
+- `opened`: the admin opened the game before its opening time. The game is available when the opening time
+  (`src/bingo/schedule.ts`) has passed **or** `opened` is true. Until then players see the countdown. Closing it
+  again sends them back to the countdown, as long as the opening time has not passed.
+
+Every player's browser reads the file when the page opens, every 30 seconds and when the tab becomes visible
+again. GitHub caches it, so a change reaches the players after about 1 to 2 minutes, without a refresh. If the file
+cannot be read, the last known values stay. An old file with only `revealed` still works (`opened` counts as false).
 
 The admin does not play. Opening the site with `/?admin=<secret>` (see `src/bingo/admin.ts`) shows a control panel
-instead of the card: the status, one button that reveals the answers to everyone (and one that takes it back), and
-all correct answers.
+instead of the card: the status of the game and of the answers, a button that opens the game now (and one that
+closes it again), a button that reveals the answers to everyone (and one that takes it back), and all correct
+answers. Both buttons need the token below; players never need one.
 
-To change the switch the admin pastes a GitHub token once per device. It is stored only in that browser. Create it
+To change the switches the admin pastes a GitHub token once per device. It is stored only in that browser. Create it
 at GitHub, Settings, Developer settings: a fine-grained token with the account permission **Gists: Read and write**
 (or a classic token with the `gist` scope). It must belong to the account that owns the gist.
 
