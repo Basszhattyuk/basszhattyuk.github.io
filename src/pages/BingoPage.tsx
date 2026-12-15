@@ -5,6 +5,7 @@ import BackButton from '../components/BackButton';
 import BingoAdminPanel from '../components/BingoAdminPanel';
 import BingoGame from '../components/BingoGame';
 import { isAdminMode, leaveAdminMode } from '../bingo/admin';
+import { lockPreview } from '../bingo/previewPassword';
 import { BINGO_OPENS_LABEL, formatRemaining } from '../bingo/schedule';
 import { useBingoSchedule } from '../bingo/useBingoSchedule';
 import { useRevealed } from '../bingo/useRevealed';
@@ -23,6 +24,7 @@ export default function BingoPage() {
 
   const exitAdmin = () => {
     leaveAdminMode();
+    lockPreview();
     setIsAdmin(false);
   };
 
