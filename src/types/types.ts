@@ -27,6 +27,12 @@ export interface MemberData {
   members: Member[];
 }
 
+export interface BingoQuestion {
+  text: string;
+  /** Names of the members who are a correct answer. Empty or missing: any member is accepted. */
+  answers?: string[];
+}
+
 export interface BingoData {
-  questions: string[];
+  questions: BingoQuestion[];
 }

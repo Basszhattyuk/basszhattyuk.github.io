@@ -43,6 +43,14 @@ export function createCard(questions: readonly string[], random: () => number = 
   return { cells, answers: cells.map(() => null) };
 }
 
+/**
+ * Checks a picked member against the correct answers of a question.
+ * A question without a list of correct answers accepts any member.
+ */
+export function isCorrectAnswer(correctAnswers: readonly string[] | undefined, memberName: string): boolean {
+  return !correctAnswers || correctAnswers.length === 0 || correctAnswers.includes(memberName);
+}
+
 /** Which squares are marked (answered correctly). */
 export function getMarked(card: BingoCard): boolean[] {
   return card.answers.map((answer) => answer !== null);

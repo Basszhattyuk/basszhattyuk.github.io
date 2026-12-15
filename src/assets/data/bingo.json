@@ -1,21 +1,72 @@
 {
   "questions": [
-    "Keress egy gyergyóit",
-    "Keress egy infóst",
-    "Keress egy volt CSK-t",
-    "Keress UT-st",
-    "Keress egy mesterist",
-    "Keress egy olyan embert, aki egy KMDSZ-es program keretein belül eltörte egy csontját",
-    "Keress egy olyan ÚJ tagot, akinek ez a kérdés még nincs kipipálva",
-    "Keresd meg a süketet",
-    "Keress egy táncost",
-    "Ki akart átmenni egy másik csapatba?",
-    "Ki az, aki átjött egy másik csapatból?",
-    "Kinél van a háromszög?",
-    "Ki fér bele a zenedobozba?",
-    "Keress egy ÚJ tagot, aki a Facebook-komment miatt került ide.",
-    "Keress egy embert, aki hangszeren játszik",
-    "Keress egy embert, aki kipróbálta a füvet",
-    "Keress egy embert, akit megállított a rendőr"
+    {
+      "text": "Keress egy gyergyóit",
+      "answers": []
+    },
+    {
+      "text": "Keress egy infóst",
+      "answers": []
+    },
+    {
+      "text": "Keress egy volt CSK-t",
+      "answers": []
+    },
+    {
+      "text": "Keress UT-st",
+      "answers": []
+    },
+    {
+      "text": "Keress egy mesterist",
+      "answers": []
+    },
+    {
+      "text": "Keress egy olyan embert, aki egy KMDSZ-es program keretein belül eltörte egy csontját",
+      "answers": []
+    },
+    {
+      "text": "Keress egy olyan ÚJ tagot, akinek ez a kérdés még nincs kipipálva",
+      "answers": []
+    },
+    {
+      "text": "Keresd meg a süketet",
+      "answers": []
+    },
+    {
+      "text": "Keress egy táncost",
+      "answers": []
+    },
+    {
+      "text": "Ki akart átmenni egy másik csapatba?",
+      "answers": []
+    },
+    {
+      "text": "Ki az, aki átjött egy másik csapatból?",
+      "answers": []
+    },
+    {
+      "text": "Kinél van a háromszög?",
+      "answers": []
+    },
+    {
+      "text": "Ki fér bele a zenedobozba?",
+      "answers": []
+    },
+    {
+      "text": "Keress egy ÚJ tagot, aki a Facebook-komment miatt került ide.",
+      "answers": []
+    },
+    {
+      "text": "Keress egy embert, aki hangszeren játszik",
+      "answers": []
+    },
+    {
+      "text": "Keress egy embert, aki kipróbálta a füvet",
+      "answers": []
+    },
+    {
+      "text": "Keress egy embert, akit megállított a rendőr",
+      "answers": []
+    }
   ]
 }

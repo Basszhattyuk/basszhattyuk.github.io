@@ -14,13 +14,23 @@ import {
   useTheme,
 } from '@mui/material';
 import BackButton from '../components/BackButton';
-import { createCard, getMarked, getWinningLines, isBingoCard, SIZE, type BingoCard } from '../bingo/bingo';
+import {
+  createCard,
+  getMarked,
+  getWinningLines,
+  isBingoCard,
+  isCorrectAnswer,
+  SIZE,
+  type BingoCard,
+} from '../bingo/bingo';
 import bingoData from '../assets/data/bingo.json';
 import memberData from '../assets/data/members.json';
 import type { BingoData, Member, MemberData } from '../types/types';
 
 const STORAGE_KEY = 'bingo-card-v5';
 const questions = (bingoData as BingoData).questions;
+const questionTexts = questions.map((question) => question.text);
+const correctAnswers = new Map(questions.map((question) => [question.text, question.answers]));
 const members = [...(memberData as MemberData).members].sort((a, b) => a.name.localeCompare(b.name, 'hu'));
 
 function loadCard(): BingoCard {
@@ -30,7 +40,7 @@ function loadCard(): BingoCard {
   } catch {
     // unreadable or blocked storage: fall through and make a new card
   }
-  return createCard(questions);
+  return createCard(questionTexts);
 }
 
 function saveCard(card: BingoCard) {
@@ -46,6 +56,7 @@ export default function BingoPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
+  const [wrongName, setWrongName] = useState<string | null>(null);
 
   const winningLines = getWinningLines(getMarked(card));
   const winningCells = new Set(winningLines.flat());
@@ -53,6 +64,7 @@ export default function BingoPage() {
   const selectedQuestion = selected === null ? null : card.cells[selected];
 
   const openSquare = (index: number) => {
+    setWrongName(null);
     setSelected(index);
   };
 
@@ -60,6 +72,10 @@ export default function BingoPage() {
 
   const answer = (member: Member) => {
     if (selected === null) return;
+    if (!isCorrectAnswer(correctAnswers.get(card.cells[selected]), member.name)) {
+      setWrongName(member.name);
+      return;
+    }
     const answers = card.answers.map((value, i) => (i === selected ? member.name : value));
     const next = { ...card, answers };
     setCard(next);
@@ -130,6 +146,11 @@ export default function BingoPage() {
       <Dialog open={selected !== null} onClose={closeDialog} fullWidth maxWidth="xs">
         <DialogTitle>{selectedQuestion}</DialogTitle>
         <DialogContent>
+          {wrongName && (
+            <Alert severity="error" sx={{ mb: 1 }}>
+              {wrongName} nem jó válasz. Próbáld újra!
+            </Alert>
+          )}
           <List>
             {members.map((member) => (
               <ListItemButton key={member.name} onClick={() => answer(member)}>
