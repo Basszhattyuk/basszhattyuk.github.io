@@ -19,8 +19,8 @@ import {
   createCard,
   getMarked,
   getWinningLines,
-  isBingoCard,
   isCorrectAnswer,
+  parseCard,
   SIZE,
   type BingoCard,
 } from '../bingo/bingo';
@@ -37,7 +37,8 @@ const members = [...(memberData as MemberData).members].sort((a, b) => a.name.lo
 function loadCard(): BingoCard {
   try {
     const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-    if (isBingoCard(stored)) return stored;
+    const card = parseCard(stored);
+    if (card) return card;
   } catch {
     // unreadable or blocked storage: fall through and make a new card
   }
@@ -57,7 +58,6 @@ export default function BingoPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
-  const [wrongNames, setWrongNames] = useState<string[]>([]);
   // every tap bumps the id, so tapping the same name again shows the toast again
   const [feedback, setFeedback] = useState<{ id: number; severity: 'success' | 'error'; text: string } | null>(null);
 
@@ -65,9 +65,9 @@ export default function BingoPage() {
   const winningCells = new Set(winningLines.flat());
   const hasWon = winningLines.length > 0;
   const selectedQuestion = selected === null ? null : card.cells[selected];
+  const wrongNames = selected === null ? [] : card.wrong[selected];
 
   const openSquare = (index: number) => {
-    setWrongNames([]);
     setSelected(index);
   };
 
@@ -79,7 +79,12 @@ export default function BingoPage() {
   const answer = (member: Member) => {
     if (selected === null) return;
     if (!isCorrectAnswer(correctAnswers.get(card.cells[selected]), member.name)) {
-      setWrongNames((names) => (names.includes(member.name) ? names : [...names, member.name]));
+      if (!wrongNames.includes(member.name)) {
+        const wrong = card.wrong.map((names, i) => (i === selected ? [...names, member.name] : names));
+        const next = { ...card, wrong };
+        setCard(next);
+        saveCard(next);
+      }
       showFeedback('error', `${member.name}: nem jó válasz, próbáld újra!`);
       return;
     }
