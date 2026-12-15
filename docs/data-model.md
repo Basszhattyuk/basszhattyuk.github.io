@@ -47,18 +47,3 @@ at GitHub, Settings, Developer settings: a fine-grained token with the account p
 The `answers` lists are part of the JavaScript bundle of the deployed site, which is public even when the
 repository is private. The switch only controls what the page shows. Anyone who opens the browser's developer tools
 can read the lists before the reveal. This is accepted for this game.
-
-### Preview password
-
-The preview page (`/bingo-preview`) shows the game exactly as the players see it, even before it opens. It is a
-page of its own: it is not linked from the site or from the admin panel and does not need admin mode. Whoever
-knows the address and the password can open it. It asks for a password. Only the SHA-256 hash of
-`bingo-preview:<password>` is kept, as `PASSWORD_HASH` in `src/bingo/previewPassword.ts`. The check runs in the
-browser, so it only keeps casual visitors out. It also needs https (or localhost), because the browser's crypto
-functions are not available on plain http. The preview stays unlocked for the browser tab only.
-
-To set a new password, run this in a terminal (replace `new-password`) and put the output into `PASSWORD_HASH`:
-
-```bash
-node -e "crypto.subtle.digest('SHA-256', new TextEncoder().encode('bingo-preview:' + process.argv[1])).then(b => console.log(Buffer.from(b).toString('hex')))" 'new-password'
-```

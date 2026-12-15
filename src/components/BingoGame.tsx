@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import {
   Alert,
   Box,
@@ -58,12 +58,10 @@ function saveCard(card: BingoCard) {
 interface BingoGameProps {
   /** Whether the correct answers are announced. Until then a pick is never checked or shown as right or wrong. */
   revealed: boolean;
-  /** Shown under the title, for example the admin preview notice. */
-  banner?: ReactNode;
 }
 
-/** The bingo card and the member dialog. Used by the player page and by the admin preview page. */
-export default function BingoGame({ revealed, banner }: BingoGameProps) {
+/** The bingo card and the member dialog. */
+export default function BingoGame({ revealed }: BingoGameProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
@@ -116,7 +114,6 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
       <Typography variant="h4" align="center" gutterBottom>
         BasszBingo
       </Typography>
-      {banner}
       <Typography align="center" sx={{ mb: 2 }}>
         {revealed
           ? 'Kihirdettük a helyes válaszokat! Koppints egy mezőre, és nézd meg az eredményt. Csak a helyes válaszok számítanak.'

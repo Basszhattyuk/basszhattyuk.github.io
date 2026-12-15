@@ -18,7 +18,7 @@ that was asked for. Only paths of this site are accepted. Unknown paths inside t
 
 - A direct link to a sub page answers with HTTP status 404 before the redirect. This is acceptable
   for users but not ideal for crawlers.
-- Direct addresses work, including ones that are linked from nowhere (`/bingo-preview`) and ones with a query
+- Direct addresses work, including ones that are linked from nowhere and ones with a query
   (`/?admin=...` still works because the admin link is read after the address is restored).
 - The dev server and `npm run preview` do not go through `404.html`; there the router handles every address.
 - Switching to `HashRouter` would avoid the redirect but would change every URL.
