@@ -2,47 +2,164 @@
   "questions": [
     {
       "text": "Keress egy gyergyóit",
-      "answers": []
+      "answers": [
+        "Bajkó Péter",
+        "György Tamás",
+        "Sándor Edina",
+        "Bartalis Bernadett",
+        "Ferenczi Emese"
+      ]
     },
     {
       "text": "Keress egy infóst",
-      "answers": []
+      "answers": [
+        "Ambrus Botond",
+        "Antal Teofil",
+        "Baksa Andrea",
+        "Baksa Zalán",
+        "Benkő Botond",
+        "Buzogány Apor",
+        "Erdei Kristof",
+        "Erdei Júlia Annegret",
+        "Filip Cristian",
+        "Fogarasi András",
+        "Fogarasi Tímea",
+        "Gergely Aliz",
+        "Görög Anita",
+        "György Tamás",
+        "Gyorgyjakab Imelda",
+        "Kerekes Balazs",
+        "Kis Enikő",
+        "Kisgyörgy Zoltán",
+        "Komjátszegi Fábián Hunor",
+        "Kopeczi Rebeka",
+        "Korpos Botond",
+        "Kovács Ákos",
+        "Kovács Leona",
+        "Kovács Tibor",
+        "Lako Norbi",
+        "Lőrinczi Albert",
+        "Mihály Zoltán Zsolt",
+        "Mirk-Lázár Janka",
+        "Morosanu Norbi",
+        "Nagy Adrienn",
+        "Nagy David",
+        "Pap Noémi",
+        "Portik Márk Krisztián",
+        "Simofi Levente",
+        "Szabó Barbara",
+        "Szegedi Erik",
+        "Székely-Benczédi Botond",
+        "Szekeres Kinga",
+        "Vajda Lehel-Barna",
+        "Veres Bulcsú",
+        "Veres Timea Bernadette"
+      ]
     },
     {
       "text": "Keress egy volt CSK-t",
-      "answers": []
+      "answers": [
+        "Simofi Levente",
+        "Morosanu Norbi",
+        "Kovács Leona",
+        "Gergely Aliz",
+        "Portik Márk Krisztián"
+      ]
     },
     {
       "text": "Keress UT-st",
-      "answers": []
+      "answers": [
+        "Bajkó Péter",
+        "Fabián Dorottya Karola",
+        "Faust Franz",
+        "Ferenczi Emese"
+      ]
     },
     {
       "text": "Keress egy mesterist",
-      "answers": []
+      "answers": [
+        "Erdei Kristof",
+        "Gergely Aliz",
+        "Görög Anita",
+        "Kovács Leona",
+        "Lako Norbi",
+        "Mihály Zoltán Zsolt",
+        "Pap Noémi",
+        "Portik Márk Krisztián",
+        "Siko Beata",
+        "Simofi Levente",
+        "Szabó Barbara",
+        "Vörös Fanni"
+      ]
     },
     {
       "text": "Keress egy olyan embert, aki egy KMDSZ-es program keretein belül eltörte egy csontját",
-      "answers": []
+      "answers": [
+        "Erdei Kristof",
+        "Portik Márk Krisztián"
+      ]
     },
     {
       "text": "Keress egy olyan ÚJ tagot, akinek ez a kérdés még nincs kipipálva",
-      "answers": []
+      "answers": [
+        "Antal Teofil",
+        "Baksa Zalán",
+        "Barta Jázmin",
+        "Bartalis Bernadett",
+        "Buzogán Timi",
+        "Ferenczi Emese",
+        "György Hunor Dávid",
+        "Ilyés Petra",
+        "Páll Gergő",
+        "Pünkösti Sára Blanka",
+        "Sándor Edina",
+        "Sándor Tímea Szonja",
+        "Stoica Eduard",
+        "Takács Zsófia",
+        "Toth Kincső"
+      ]
     },
     {
       "text": "Keresd meg a süketet",
-      "answers": []
+      "answers": [
+        "György Tamás"
+      ]
     },
     {
       "text": "Keress egy táncost",
-      "answers": []
+      "answers": [
+        "Fábián Dorottya Karola",
+        "Morosanu Norbi",
+        "Görög Anita",
+        "Takács Zsófia"
+      ]
     },
     {
       "text": "Ki akart átmenni egy másik csapatba?",
-      "answers": []
+      "answers": [
+        "Gergely Aliz",
+        "György Tamás"
+      ]
     },
     {
       "text": "Ki az, aki átjött egy másik csapatból?",
-      "answers": []
+      "answers": [
+        "Antal Teofil",
+        "Balázs-Fülöp Norbert",
+        "Bartalis Bernadett",
+        "Ferenczi Emese",
+        "Erdei Júlia Annegret",
+        "Erdei Kristof",
+        "György Hunor Dávid",
+        "Gyorgyjakab Imelda",
+        "Komjátszegi Fábián Hunor",
+        "Kovács Tibor",
+        "Mihály Zoltán Zsolt",
+        "Mirk-Lázár Janka",
+        "Tifán Dóra",
+        "Varga Veronika",
+        "Vörös Fanni"
+      ]
     },
     {
       "text": "Kinél van a háromszög?",
@@ -59,20 +176,32 @@
       ]
     },
     {
-      "text": "Keress egy ÚJ tagot, aki a Facebook-komment miatt került ide.",
-      "answers": []
+      "text": "Depresszió",
+      "answers": [
+        "György Tamás"
+      ]
     },
     {
-      "text": "Keress egy embert, aki hangszeren játszik",
-      "answers": []
+      "text": "Ki az a Matuka?",
+      "answers": [
+        "Erdei Kristof"
+      ]
     },
     {
-      "text": "Keress egy embert, aki kipróbálta a füvet",
-      "answers": []
-    },
-    {
-      "text": "Keress egy embert, akit megállított a rendőr",
-      "answers": []
+      "text": "Keresd meg egy olyan embert, amelyik hozzájárult a bingohoz",
+      "answers": [
+        "Portik Márk Krisztián",
+        "Buzogány Apor",
+        "Bajkó Péter",
+        "Erdei Kristof",
+        "Barta Jázmin",
+        "Sándor Edina",
+        "Fogarasi András",
+        "Nagy David",
+        "Ferenczi Emese",
+        "Fabián Dorottya Karola",
+        "György Tamás"
+      ]
     }
   ]
 }
