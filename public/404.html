@@ -4,9 +4,9 @@
 <head>
     <meta charset="utf-8" />
     <script>
-        const path = window.location.pathname;
+        const { pathname, search, hash } = window.location;
         window.location.replace(
-            "/?redirect=" + path
+            "/?redirect=" + encodeURIComponent(pathname + search + hash)
         );
     </script>
 </head>
