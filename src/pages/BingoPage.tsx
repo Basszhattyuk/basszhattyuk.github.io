@@ -27,6 +27,8 @@ import {
   SIZE,
   type BingoCard,
 } from '../bingo/bingo';
+import { BINGO_OPENS_LABEL, formatRemaining } from '../bingo/schedule';
+import { useBingoSchedule } from '../bingo/useBingoSchedule';
 import { useRevealed } from '../bingo/useRevealed';
 import bingoData from '../assets/data/bingo.json';
 import memberData from '../assets/data/members.json';
@@ -63,6 +65,7 @@ export default function BingoPage() {
   const [selected, setSelected] = useState<number | null>(null);
   const [isAdmin, setIsAdmin] = useState(isAdminMode);
   const { revealed: switchRevealed, refresh } = useRevealed();
+  const { open, remainingMs } = useBingoSchedule();
 
   // Until the answers are revealed, a pick is never checked or shown as right or wrong.
   // They are revealed when the admin presses the button (the shared switch) or revealAnswers is set in bingo.json.
@@ -118,6 +121,22 @@ export default function BingoPage() {
           BasszBingo
         </Typography>
         <BingoAdminPanel questions={questions} revealed={revealed} onChanged={refresh} onExit={exitAdmin} />
+      </Box>
+    );
+  }
+
+  // the bingo opens at a set time; until then the page is only a countdown
+  if (!open) {
+    return (
+      <Box sx={{ p: isMobile ? 1 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
+        <BackButton />
+        <Typography variant="h4" align="center" gutterBottom>
+          BasszBingo
+        </Typography>
+        <Alert severity="info">
+          A BasszBingo {BINGO_OPENS_LABEL}-kor nyílik meg. Hátralévő idő:{' '}
+          <strong>{formatRemaining(remainingMs)}</strong>
+        </Alert>
       </Box>
     );
   }

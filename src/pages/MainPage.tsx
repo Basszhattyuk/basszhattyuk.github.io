@@ -1,16 +1,19 @@
 import { Box, Stack, useMediaQuery, useTheme } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import BasszButton from '../components/BasszButton';
+import { isAdminMode } from '../bingo/admin';
+import { useBingoSchedule } from '../bingo/useBingoSchedule';
 
 export default function MainPage() {
   const navigate = useNavigate();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const { open: bingoOpen } = useBingoSchedule();
 
   return (
     <Box sx={{ p: isMobile ? 2 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
       <Stack spacing={3}>
-        <BasszButton variant="contained" onClick={() => navigate('/bingo')}>
+        <BasszButton variant="contained" onClick={() => navigate('/bingo')} disabled={!bingoOpen && !isAdminMode()}>
           BasszBingo
         </BasszButton>
         <BasszButton variant="contained" onClick={() => navigate('/register')}>
