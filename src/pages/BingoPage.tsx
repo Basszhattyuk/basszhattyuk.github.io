@@ -16,6 +16,8 @@ import {
   useTheme,
 } from '@mui/material';
 import BackButton from '../components/BackButton';
+import BingoAdminPanel from '../components/BingoAdminPanel';
+import { isAdminMode, leaveAdminMode } from '../bingo/admin';
 import {
   createCard,
   getCorrectMarks,
@@ -25,6 +27,7 @@ import {
   SIZE,
   type BingoCard,
 } from '../bingo/bingo';
+import { useRevealed } from '../bingo/useRevealed';
 import bingoData from '../assets/data/bingo.json';
 import memberData from '../assets/data/members.json';
 import type { BingoData, Member, MemberData } from '../types/types';
@@ -58,9 +61,12 @@ export default function BingoPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
+  const [isAdmin, setIsAdmin] = useState(isAdminMode);
+  const { revealed: switchRevealed, refresh } = useRevealed();
 
   // Until the answers are revealed, a pick is never checked or shown as right or wrong.
-  const revealed = revealAnswers === true;
+  // They are revealed when the admin presses the button (the shared switch) or revealAnswers is set in bingo.json.
+  const revealed = switchRevealed || revealAnswers === true;
 
   const answeredMarks = getMarked(card);
   // after the reveal only correct answers count
@@ -75,6 +81,11 @@ export default function BingoPage() {
   const hasAnswerList = correctNames !== undefined && correctNames.length > 0;
 
   const closeDialog = () => setSelected(null);
+
+  const exitAdmin = () => {
+    leaveAdminMode();
+    setIsAdmin(false);
+  };
 
   const answer = (member: Member) => {
     if (selected === null) return;
@@ -97,6 +108,19 @@ export default function BingoPage() {
       ? { background: '#d40201', border: '#d40201', color: '#fff' }
       : { background: '#f5f5f5', border: '#d40201', color: 'inherit' };
   };
+
+  // the admin does not play: the page is the control panel
+  if (isAdmin) {
+    return (
+      <Box sx={{ p: isMobile ? 1 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
+        <BackButton />
+        <Typography variant="h4" align="center" gutterBottom>
+          Hattyú Bingó
+        </Typography>
+        <BingoAdminPanel questions={questions} revealed={revealed} onChanged={refresh} onExit={exitAdmin} />
+      </Box>
+    );
+  }
 
   return (
     <Box sx={{ p: isMobile ? 1 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
