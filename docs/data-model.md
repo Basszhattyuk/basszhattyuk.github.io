@@ -17,8 +17,33 @@ All paths are relative to `src/assets/data`.
 When you change a shape, update the interface and every page that reads the file in the same PR.
 `old_data.txt` in the repository root is legacy data and is not used by the app.
 
-## Bingo answers
+## Bingo answers and the reveal
 
 Each question in `bingo.json` has an `answers` list with the names (exactly as in `members.json`) of the
-members who are a correct answer. When the player picks a member, the pick is accepted only if the name is in
-the list. An empty list accepts any member. The lists are part of the public JavaScript bundle, so they are not secret.
+members who are a correct answer. An empty list means anyone is correct.
+
+Until the answers are revealed, a pick is saved without any check, and the page never shows whether a pick is
+right or wrong, so playing cannot reveal anything about a member. After the reveal every square shows its result
+(green: correct, grey: wrong), the dialog of a square shows the player's answer and the correct names, only
+correct answers count for a winning line, and picks are locked.
+
+### The reveal switch
+
+The switch is a secret GitHub gist with one file, `reveal.json`: `{ "revealed": true }` or `{ "revealed": false }`
+(gist id and owner are in `src/bingo/revealSwitch.ts`). Every player's browser reads it when the page opens, every
+30 seconds and when the tab becomes visible again. GitHub caches the file, so a change reaches the players after
+about 1 to 2 minutes, without a refresh. If the switch cannot be read, the last known value stays.
+
+The admin does not play. Opening the site with `/?admin=<secret>` (see `src/bingo/admin.ts`) shows a control panel
+instead of the card: the status, one button that reveals the answers to everyone (and one that takes it back), and
+all correct answers.
+
+To change the switch the admin pastes a GitHub token once per device. It is stored only in that browser. Create it
+at GitHub, Settings, Developer settings: a fine-grained token with the account permission **Gists: Read and write**
+(or a classic token with the `gist` scope). It must belong to the account that owns the gist.
+
+`revealAnswers: true` in `bingo.json` is a second way to reveal for everybody, but it needs a deployment.
+
+The `answers` lists are part of the JavaScript bundle of the deployed site, which is public even when the
+repository is private. The switch only controls what the page shows. Anyone who opens the browser's developer tools
+can read the lists before the reveal. This is accepted for this game.
