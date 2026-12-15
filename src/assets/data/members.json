@@ -1,91 +1,58 @@
 {
   "members": [
     {
-      "name": "Adrienn Nagy"
+      "name": "Ambrus Botond"
     },
     {
-      "name": "Ákos Kovács"
+      "name": "Antal Teofil"
     },
     {
-      "name": "Aliz Gergely"
+      "name": "Bajkó Péter"
     },
     {
-      "name": "Andrea Baksa"
+      "name": "Baksa Andrea"
     },
     {
-      "name": "Anita Görög"
-    },
-    {
-      "name": "Anita Horvát"
-    },
-    {
-      "name": "Antónia Zibilianu"
-    },
-    {
-      "name": "Apor Buzogány"
-    },
-    {
-      "name": "Balazs Kerekes"
+      "name": "Baksa Zalán"
     },
     {
       "name": "Balázs-Fülöp Norbert"
     },
     {
-      "name": "Barbara Szabó"
+      "name": "Barta Jazmin"
     },
     {
       "name": "Bartalis Bernadett"
     },
     {
-      "name": "Beata Siko"
+      "name": "Bellu Robert"
+    },
+    {
+      "name": "Bencze Noemi"
     },
     {
       "name": "Benkő Botond"
     },
     {
-      "name": "Botond Ambrus"
-    },
-    {
-      "name": "Botond Pénzes"
-    },
-    {
-      "name": "Botond Székely-Benczédi"
-    },
-    {
       "name": "Buzogán Timi"
     },
     {
-      "name": "Cristian Filip"
+      "name": "Buzogány Apor"
     },
     {
-      "name": "Csilla Székely"
+      "name": "Ciuraru Móni"
     },
     {
       "name": "Czimbalmos Eszter-Réka"
     },
     {
-      "name": "David Nagy"
+      "name": "Erdei Júlia Annegret"
     },
     {
-      "name": "Dóra Tifán"
+      "name": "Erdei Kristof"
     },
     {
-      "name": "Dorottya Karola Fábián"
-    },
-    {
-      "name": "Edina Sándor"
-    },
-    {
-      "name": "Eduard Stoica"
-    },
-    {
-      "name": "Emese Ferenczi"
-    },
-    {
-      "name": "Erik Szegedi"
-    },
-    {
-      "name": "Fanni Vörös"
+      "name": "Fábián Dorottya Karola"
     },
     {
       "name": "Farkas Attila"
@@ -94,10 +61,22 @@
       "name": "Faust Franz"
     },
     {
+      "name": "Ferenczi Emese"
+    },
+    {
+      "name": "Filip Cristian"
+    },
+    {
       "name": "Fogarasi András"
     },
     {
-      "name": "Gergő Páll"
+      "name": "Fogarasi Tímea"
+    },
+    {
+      "name": "Gergely Aliz"
+    },
+    {
+      "name": "Görög Anita"
     },
     {
       "name": "György Hunor Dávid"
@@ -106,25 +85,19 @@
       "name": "György Tamás"
     },
     {
-      "name": "Imelda Gyorgyjakab"
+      "name": "Gyorgyjakab Imelda"
     },
     {
-      "name": "Jazmin Barta"
+      "name": "Horvát Anita"
     },
     {
-      "name": "Júlia Annegret Erdei"
+      "name": "Ilyés Petra"
     },
     {
-      "name": "Karola Kallós"
+      "name": "Kallós Karola"
     },
     {
-      "name": "Karolina Pakot"
-    },
-    {
-      "name": "Kincső Toth"
-    },
-    {
-      "name": "Kinga Simófi"
+      "name": "Kerekes Balazs"
     },
     {
       "name": "Kis Enikő"
@@ -142,25 +115,25 @@
       "name": "Korpos Botond"
     },
     {
-      "name": "Kovács Tibor"
+      "name": "Kovács Ákos"
     },
     {
-      "name": "Kristof Erdei"
+      "name": "Kovács Leona"
+    },
+    {
+      "name": "Kovács Tibor"
     },
     {
       "name": "Lako Norbi"
     },
     {
-      "name": "Leona Kovács"
-    },
-    {
-      "name": "Levente Simofi"
+      "name": "Lazar Szintia"
     },
     {
       "name": "Lőrinczi Albert"
     },
     {
-      "name": "Márk Krisztián Portik"
+      "name": "Magyary Tekla"
     },
     {
       "name": "Mártonfi Tamás"
@@ -175,49 +148,79 @@
       "name": "Mirk-Lázár Janka"
     },
     {
-      "name": "Móni Ciuraru"
+      "name": "Morosanu Norbi"
     },
     {
-      "name": "Noemi Bencze"
+      "name": "Nagy Adrienn"
     },
     {
-      "name": "Noémi Pap"
+      "name": "Nagy David"
     },
     {
-      "name": "Norbi Morosanu"
+      "name": "Pakot Karolina"
     },
     {
-      "name": "Péter Bajkó"
+      "name": "Páll Gergő"
     },
     {
-      "name": "Petra Ilyés"
+      "name": "Pap Noémi"
+    },
+    {
+      "name": "Pénzes Botond"
+    },
+    {
+      "name": "Portik Márk Krisztián"
     },
     {
       "name": "Pünkösti Sára Blanka"
     },
     {
-      "name": "Robert Bellu"
+      "name": "Sándor Edina"
     },
     {
       "name": "Sándor Tímea Szonja"
     },
     {
+      "name": "Siko Beata"
+    },
+    {
+      "name": "Simófi Kinga"
+    },
+    {
+      "name": "Simofi Levente"
+    },
+    {
+      "name": "Stoica Eduard"
+    },
+    {
+      "name": "Szabó Barbara"
+    },
+    {
+      "name": "Szegedi Erik"
+    },
+    {
+      "name": "Székely Csilla"
+    },
+    {
+      "name": "Székely-Benczédi Botond"
+    },
+    {
       "name": "Szekeres Kinga"
     },
     {
-      "name": "Szintia Lazar"
+      "name": "Takács Zsófia"
     },
     {
-      "name": "Tekla Magyary"
+      "name": "Tifán Dóra"
     },
     {
-      "name": "Teofil Antal"
-    },
-    {
-      "name": "Tímea Fogarasi"
+      "name": "Toth Kincső"
     },
     {
       "name": "Vajda Lehel-Barna"
+    },
+    {
+      "name": "Varga Veronika"
     },
     {
       "name": "Veres Bulcsú"
@@ -226,13 +229,10 @@
       "name": "Veres Timea Bernadette"
     },
     {
-      "name": "Veronika Varga"
+      "name": "Vörös Fanni"
     },
     {
-      "name": "Zalán Baksa"
-    },
-    {
-      "name": "Zsófia Takács"
+      "name": "Zibilianu Antónia"
     }
   ]
 }
