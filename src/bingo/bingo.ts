@@ -82,3 +82,20 @@ export function isBingoCard(value: unknown): value is BingoCard {
     answers.every((answer) => answer === null || typeof answer === 'string')
   );
 }
+
+function normalizeForSearch(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+/**
+ * True when every word of the query appears in the name, ignoring case and accents and in any order,
+ * so "kovacs akos" finds "Kovács Ákos". An empty query matches everybody.
+ */
+export function matchesSearch(name: string, query: string): boolean {
+  const words = normalizeForSearch(query).split(/\s+/).filter(Boolean);
+  const normalizedName = normalizeForSearch(name);
+  return words.every((word) => normalizedName.includes(word));
+}

@@ -11,6 +11,7 @@ import {
   List,
   ListItemButton,
   ListItemText,
+  TextField,
   Typography,
   useMediaQuery,
   useTheme,
@@ -22,6 +23,7 @@ import {
   getMarked,
   getWinningLines,
   isBingoCard,
+  matchesSearch,
   SIZE,
   type BingoCard,
 } from '../bingo/bingo';
@@ -66,6 +68,7 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [card, setCard] = useState<BingoCard>(loadCard);
   const [selected, setSelected] = useState<number | null>(null);
+  const [search, setSearch] = useState('');
 
   const answeredMarks = getMarked(card);
   // after the reveal only correct answers count
@@ -78,8 +81,10 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
   const selectedAnswer = selected === null ? null : card.answers[selected];
   const correctNames = selectedQuestion === null ? undefined : correctAnswers.get(selectedQuestion);
   const hasAnswerList = correctNames !== undefined && correctNames.length > 0;
+  const foundMembers = members.filter((member) => matchesSearch(member.name, search));
 
   const openSquare = (index: number) => {
+    setSearch('');
     setSelected(index);
   };
 
@@ -203,9 +208,21 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
             </DialogActions>
           </>
         ) : (
-          <DialogContent>
+          <DialogContent sx={{ pt: 0 }}>
+            <TextField
+              fullWidth
+              size="small"
+              type="search"
+              label="Keresés névre"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              autoFocus={!isMobile}
+              autoComplete="off"
+              sx={{ position: 'sticky', top: 0, zIndex: 1, backgroundColor: '#fff', pt: 1, pb: 1 }}
+            />
+            {foundMembers.length === 0 && <Typography sx={{ py: 2 }}>Nincs találat.</Typography>}
             <List>
-              {members.map((member) => (
+              {foundMembers.map((member) => (
                 <ListItemButton
                   key={member.name}
                   selected={selectedAnswer === member.name}
