@@ -8,13 +8,11 @@ interface BingoAdminPanelProps {
   revealed: boolean;
   /** Called after the switch was changed, so the page reads the new value. */
   onChanged: () => void;
-  /** Show the game the way the players see it, even before it opens. */
-  onPreview: () => void;
   onExit: () => void;
 }
 
 /** What the admin sees instead of the game: the reveal button and all the correct answers. */
-export default function BingoAdminPanel({ questions, revealed, onChanged, onPreview, onExit }: BingoAdminPanelProps) {
+export default function BingoAdminPanel({ questions, revealed, onChanged, onExit }: BingoAdminPanelProps) {
   const [token, setToken] = useState(loadAdminToken);
   const [tokenInput, setTokenInput] = useState('');
   const [busy, setBusy] = useState(false);
@@ -59,10 +57,6 @@ export default function BingoAdminPanel({ questions, revealed, onChanged, onPrev
           Kilépés
         </Button>
       </Box>
-
-      <Button variant="outlined" onClick={onPreview}>
-        Játék megtekintése
-      </Button>
 
       <Typography align="center">
         Jelenleg: <strong>{revealed ? 'a helyes válaszok KI vannak hirdetve' : 'a helyes válaszok rejtettek'}</strong>

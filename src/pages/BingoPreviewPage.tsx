@@ -1,25 +1,22 @@
 import { useState, type FormEvent } from 'react';
 import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material';
-import { Navigate, useNavigate } from 'react-router-dom';
 import BackButton from '../components/BackButton';
 import BingoGame from '../components/BingoGame';
-import { isAdminMode } from '../bingo/admin';
 import { checkPreviewPassword, isPreviewUnlocked, unlockPreview } from '../bingo/previewPassword';
 import { useBingoSchedule } from '../bingo/useBingoSchedule';
 import { useRevealed } from '../bingo/useRevealed';
 
-/** The game exactly as the players see it, even before it opens. Only for an admin who knows the password. */
+/**
+ * The game exactly as the players see it, even before it opens. A page of its own at /bingo-preview: it is not
+ * linked from anywhere and does not depend on admin mode. The password is the only protection.
+ */
 export default function BingoPreviewPage() {
-  const navigate = useNavigate();
-  const [isAdmin] = useState(isAdminMode);
   const [unlocked, setUnlocked] = useState(isPreviewUnlocked);
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [checking, setChecking] = useState(false);
   const { revealed } = useRevealed();
   const { open } = useBingoSchedule();
-
-  if (!isAdmin) return <Navigate to="/bingo" replace />;
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -74,16 +71,8 @@ export default function BingoPreviewPage() {
     <BingoGame
       revealed={revealed}
       banner={
-        <Alert
-          severity="warning"
-          sx={{ mb: 2 }}
-          action={
-            <Button color="inherit" size="small" onClick={() => navigate('/bingo')}>
-              Admin panel
-            </Button>
-          }
-        >
-          Admin előnézet: így látják a játékosok.{' '}
+        <Alert severity="warning" sx={{ mb: 2 }}>
+          Előnézet: így látják a játékosok.{' '}
           {open ? 'A játék már nyitva van.' : 'A játékosok még csak a visszaszámlálót látják.'}
         </Alert>
       }

@@ -1,5 +1,5 @@
 /**
- * The admin preview page asks for a password. Only the SHA-256 hash of "bingo-preview:<password>" is kept here,
+ * The preview page asks for a password. Only the SHA-256 hash of "bingo-preview:<password>" is kept here,
  * so the password itself is not in the source. This is not strong protection: the check happens in the browser,
  * so anyone who edits the page can skip it, and a short password can be guessed offline from the hash.
  * It keeps casual visitors out. To change the password, see the "Preview password" section of docs/data-model.md.
@@ -34,13 +34,5 @@ export function unlockPreview() {
     sessionStorage.setItem(UNLOCKED_KEY, '1');
   } catch {
     // storage may be blocked; the password is then asked again after every reload
-  }
-}
-
-export function lockPreview() {
-  try {
-    sessionStorage.removeItem(UNLOCKED_KEY);
-  } catch {
-    // nothing to clear
   }
 }

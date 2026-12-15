@@ -50,11 +50,12 @@ can read the lists before the reveal. This is accepted for this game.
 
 ### Preview password
 
-The admin preview page (`/bingo-preview`, opened with the "Játék megtekintése" button of the admin panel) asks for
-a password. Only the SHA-256 hash of `bingo-preview:<password>` is kept, as `PASSWORD_HASH` in
-`src/bingo/previewPassword.ts`. The check runs in the browser, so it only keeps casual visitors out. It also needs
-https (or localhost), because the browser's crypto functions are not available on plain http. The preview stays
-unlocked for the browser tab only, and leaving admin mode locks it again.
+The preview page (`/bingo-preview`) shows the game exactly as the players see it, even before it opens. It is a
+page of its own: it is not linked from the site or from the admin panel and does not need admin mode. Whoever
+knows the address and the password can open it. It asks for a password. Only the SHA-256 hash of
+`bingo-preview:<password>` is kept, as `PASSWORD_HASH` in `src/bingo/previewPassword.ts`. The check runs in the
+browser, so it only keeps casual visitors out. It also needs https (or localhost), because the browser's crypto
+functions are not available on plain http. The preview stays unlocked for the browser tab only.
 
 To set a new password, run this in a terminal (replace `new-password`) and put the output into `PASSWORD_HASH`:
 
