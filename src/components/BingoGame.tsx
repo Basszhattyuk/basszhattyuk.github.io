@@ -79,8 +79,6 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
 
   const selectedQuestion = selected === null ? null : card.cells[selected];
   const selectedAnswer = selected === null ? null : card.answers[selected];
-  const correctNames = selectedQuestion === null ? undefined : correctAnswers.get(selectedQuestion);
-  const hasAnswerList = correctNames !== undefined && correctNames.length > 0;
   const foundMembers = members.filter((member) => matchesSearch(member.name, search));
 
   const openSquare = (index: number) => {
@@ -182,7 +180,7 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
         {revealed ? (
           <>
             <DialogContent>
-              <Typography sx={{ mb: 2 }}>
+              <Typography>
                 {selectedAnswer === null ? (
                   'Erre a kérdésre nem válaszoltál.'
                 ) : (
@@ -192,16 +190,6 @@ export default function BingoGame({ revealed, banner }: BingoGameProps) {
                   </>
                 )}
               </Typography>
-              <Typography variant="subtitle2">Helyes válasz:</Typography>
-              {hasAnswerList ? (
-                <List dense>
-                  {correctNames.map((name) => (
-                    <ListItemText key={name} primary={name} sx={{ pl: 1 }} />
-                  ))}
-                </List>
-              ) : (
-                <Typography>Bárki jó.</Typography>
-              )}
             </DialogContent>
             <DialogActions>
               <Button onClick={closeDialog}>Bezár</Button>

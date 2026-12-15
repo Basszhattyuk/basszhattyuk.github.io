@@ -24,7 +24,7 @@ members who are a correct answer. An empty list means anyone is correct.
 
 Until the answers are revealed, a pick is saved without any check, and the page never shows whether a pick is
 right or wrong, so playing cannot reveal anything about a member. After the reveal every square shows its result
-(green: correct, grey: wrong), the dialog of a square shows the player's answer and the correct names, only
+(green: correct, grey: wrong), the dialog of a square only says whether the player's answer is right or wrong (the correct names are not shown), only
 correct answers count for a winning line, and picks are locked.
 
 ### The reveal switch
