@@ -1,0 +1,144 @@
+import { useState } from 'react';
+import {
+  Alert,
+  Box,
+  ButtonBase,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  List,
+  ListItemButton,
+  ListItemText,
+  Typography,
+  useMediaQuery,
+  useTheme,
+} from '@mui/material';
+import BackButton from '../components/BackButton';
+import { createCard, getMarked, getWinningLines, isBingoCard, SIZE, type BingoCard } from '../bingo/bingo';
+import bingoData from '../assets/bingo.json';
+import memberData from '../assets/member.json';
+import type { BingoData, Member, MemberData } from '../types/types';
+
+const STORAGE_KEY = 'bingo-card-v4';
+const questions = (bingoData as BingoData).questions;
+const members = [...(memberData as MemberData).members].sort((a, b) => a.name.localeCompare(b.name, 'hu'));
+
+function loadCard(): BingoCard {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+    if (isBingoCard(stored)) return stored;
+  } catch {
+    // unreadable or blocked storage: fall through and make a new card
+  }
+  return createCard(questions);
+}
+
+function saveCard(card: BingoCard) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(card));
+  } catch {
+    // storage may be blocked (private mode); the game still works until the page is closed
+  }
+}
+
+export default function BingoPage() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+  const [card, setCard] = useState<BingoCard>(loadCard);
+  const [selected, setSelected] = useState<number | null>(null);
+
+  const winningLines = getWinningLines(getMarked(card));
+  const winningCells = new Set(winningLines.flat());
+  const hasWon = winningLines.length > 0;
+  const selectedQuestion = selected === null ? null : card.cells[selected];
+
+  const openSquare = (index: number) => {
+    setSelected(index);
+  };
+
+  const closeDialog = () => setSelected(null);
+
+  const answer = (member: Member) => {
+    if (selected === null) return;
+    const answers = card.answers.map((value, i) => (i === selected ? member.name : value));
+    const next = { ...card, answers };
+    setCard(next);
+    saveCard(next);
+    closeDialog();
+  };
+
+  return (
+    <Box sx={{ p: isMobile ? 1 : 4, pt: 0, maxWidth: 800, margin: '0 auto' }}>
+      <BackButton />
+      <Typography variant="h4" align="center" gutterBottom>
+        Hattyú Bingó
+      </Typography>
+      <Typography align="center" sx={{ mb: 2 }}>
+        Válaszolj a kérdésekre: koppints egy mezőre, és válassz egy hattyút. Egy teljes sor, oszlop vagy átló nyer!
+      </Typography>
+
+      {hasWon && (
+        <Alert severity="success" sx={{ mb: 2 }}>
+          BINGÓ! Nyertél, hattyú!
+        </Alert>
+      )}
+
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(${SIZE}, 1fr)`,
+          gap: isMobile ? 0.5 : 1,
+          mb: 3,
+        }}
+      >
+        {card.cells.map((cell, index) => {
+          const answer = card.answers[index];
+          const isMarked = answer !== null;
+          const isWinning = winningCells.has(index);
+          return (
+            <ButtonBase
+              key={index}
+              onClick={() => openSquare(index)}
+              aria-label={isMarked ? `${cell} ${answer}` : cell}
+              sx={{
+                aspectRatio: '1',
+                p: 0.5,
+                overflow: 'hidden',
+                border: '2px solid',
+                borderColor: isWinning ? '#2e7d32' : '#d40201',
+                borderRadius: 1,
+                backgroundColor: isWinning ? '#2e7d32' : isMarked ? '#d40201' : '#f5f5f5',
+                color: isMarked ? '#fff' : 'inherit',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 0.5,
+                fontSize: isMobile ? '0.7rem' : '0.95rem',
+                lineHeight: 1.15,
+                textAlign: 'center',
+                wordBreak: 'break-word',
+                hyphens: 'auto',
+              }}
+            >
+              <span>{cell}</span>
+              {isMarked && <strong>{answer}</strong>}
+            </ButtonBase>
+          );
+        })}
+      </Box>
+
+      <Dialog open={selected !== null} onClose={closeDialog} fullWidth maxWidth="xs">
+        <DialogTitle>{selectedQuestion}</DialogTitle>
+        <DialogContent>
+          <List>
+            {members.map((member) => (
+              <ListItemButton key={member.name} onClick={() => answer(member)}>
+                <ListItemText primary={member.name} />
+              </ListItemButton>
+            ))}
+          </List>
+        </DialogContent>
+      </Dialog>
+    </Box>
+  );
+}

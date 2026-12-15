@@ -18,3 +18,15 @@ export interface ContactInfo {
   instagram: string;
   facebook: string;
 }
+
+export interface Member {
+  name: string;
+}
+
+export interface MemberData {
+  members: Member[];
+}
+
+export interface BingoData {
+  questions: string[];
+}

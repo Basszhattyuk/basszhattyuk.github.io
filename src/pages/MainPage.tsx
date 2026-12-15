@@ -22,6 +22,9 @@ export default function MainPage() {
         <BasszButton variant="contained" onClick={() => navigate('/rigmusok')}>
           Rigmusok
         </BasszButton>
+        <BasszButton variant="contained" onClick={() => navigate('/bingo')}>
+          Hattyú Bingó
+        </BasszButton>
         {/*}
         <BasszButton variant="contained" onClick={() => navigate('/city-tour')}>
           City-Tour

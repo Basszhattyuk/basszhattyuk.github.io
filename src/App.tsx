@@ -10,6 +10,7 @@ import KlanTourPage from './pages/KlanTourPage';
 import CityTourPage from './pages/CityTourPage';
 import RulesPage from './pages/RulesPage';
 import RigmusokPage from './pages/RigmusokPage';
+import BingoPage from './pages/BingoPage';
 
 import './assets/index.css';
 import RegistrationPage from './pages/RegisterPage';
@@ -25,6 +26,7 @@ function App() {
         <Route path="/klan-tour" element={<KlanTourPage />} />
         <Route path="/elerhetosegek" element={<ContactPage />} />
         <Route path="/rigmusok" element={<RigmusokPage />} />
+        <Route path="/bingo" element={<BingoPage />} />
         <Route path="/register" element={<RegistrationPage />} />
         {/*
         <Route path="/adatok" element={<RegistrationPage />} />
